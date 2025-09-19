@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript Assignments</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+    }
+    input {
+      padding: 5px;
+      font-size: 14px;
+    }
+    button {
+      padding: 5px 10px;
+      margin-left: 5px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    hr {
+      margin: 20px 0;
+    }
+    .element {
+      font-size: 20px;
+      margin: 8px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <p>
+    1. Write a JavaScript program where the program takes a random integer between 1 and 10,
+    and the user is then prompted to input a guess number. The program displays a message
+    "Good Work" if the input matches the guess number otherwise "Not matched".
+  </p>
+
+  <button onclick="playGuess()">Play Guessing Game</button>
+
+  <hr>
+
+  <p>
+    2. Write a JavaScript program to add items to a blank array and display them.
+  </p>
+
+  <input type="text" id="itemInput">
+  <button onclick="addItem()">Add</button>
+  <button onclick="displayItems()">Display</button>
+
+  <hr>
+
+  <div id="result"></div>
+
+  <p>
+    Note: In these assignments, upload your code to github. And send the link to your trainer.
+  </p>
+
+  <script>
+    function playGuess() {
+      let randomNum = Math.floor(Math.random() * 10) + 1;
+      let userGuess = prompt("Guess a number between 1 and 10:");
+      if (parseInt(userGuess) === randomNum) {
+        alert("Good Work");
+      } else {
+        alert("Not matched. The correct number was: " + randomNum);
+      }
+    }
+
+    let arr = [];
+
+    function addItem() {
+      let val = document.getElementById("itemInput").value;
+      if (val !== "") {
+        arr.push(val);
+        document.getElementById("itemInput").value = "";
+      }
+    }
+
+    function displayItems() {
+      let output = "";
+      for (let i = 0; i < arr.length; i++) {
+        output += '<div class="element">Element ' + (i + 1) + " = " + arr[i] + "</div>";
+      }
+      document.getElementById("result").innerHTML = output;
+    }
+  </script>
+
+</body>
+</html>
